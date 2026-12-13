@@ -1526,8 +1526,8 @@ for (fname, elty, lib) in ((:dsyr_,:Float64,libblastrampoline),
             px, stx = vec_pointer_stride(x, ArgumentError("input vector with 0 stride is not allowed"))
             GC.@preserve x ccall((@blasfunc($fname), $lib), Cvoid,
                 (Ref{UInt8}, Ref{BlasInt}, Ref{$elty}, Ptr{$elty},
-                 Ref{BlasInt}, Ptr{$elty}, Ref{BlasInt}),
-                 uplo, n, α, px, stx, A, lda)
+                 Ref{BlasInt}, Ptr{$elty}, Ref{BlasInt}, Clong),
+                 uplo, n, α, px, stx, A, lda, 1)
             A
         end
     end
